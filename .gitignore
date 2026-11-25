@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+
+.env
+.env.*
+!.env.example
+
+screenshots/
+known_faces/*
+!known_faces/.gitkeep
