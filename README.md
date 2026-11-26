@@ -29,6 +29,14 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
+For the OpenCV webcam window on Windows, remove DeepFace's headless OpenCV
+variant after installation and restore the pinned GUI build:
+
+```powershell
+python -m pip uninstall -y opencv-contrib-python-headless
+python -m pip install --force-reinstall --no-deps opencv-python==4.10.0.84
+```
+
 DeepFace downloads the Facenet512 model weights the first time the app runs.
 That first launch needs an internet connection.
 
@@ -59,3 +67,32 @@ Press **Q** to quit. Press **S** to save the currently displayed frame in
 label percentage is the cosine similarity to the closest known face, not a
 calibrated probability. Adjust `SIMILARITY_THRESHOLD` in `config.py` to tune
 the match threshold.
+
+## Evaluate on LFW
+
+The evaluator uses LFW's official development training pairs to select a
+cosine-similarity threshold, then reports results on the separate development
+test pairs. It does not fine-tune Facenet512. Download the
+[LFW dataset from Kaggle](https://www.kaggle.com/datasets/jessicali9530/lfw-dataset),
+then install the pinned dependencies and run:
+
+```powershell
+python evaluate_lfw.py
+```
+
+By default, the script looks in KaggleHub's version 4 cache under your home
+directory. If the dataset is elsewhere, provide the directory containing the
+four `*DevTrain.csv`/`*DevTest.csv` pair files:
+
+```powershell
+python evaluate_lfw.py --dataset-dir "C:\path\to\lfw-dataset\versions\4"
+```
+
+The evaluator encodes each unique image once in memory. It writes the held-out
+test metrics to `evaluation_results/metrics.json`, per-pair scores to
+`test_pair_scores.csv`, and the confusion matrix, ROC curve, and score
+distribution plots as PNG files. On a CPU, embedding the full set of 4,992
+unique images can take around 20 minutes. The output folder is ignored by Git.
+These results measure LFW pair verification and may not predict performance
+on live webcam images. The LFW-selected threshold is reported for evaluation;
+it does not automatically change the live app's threshold.

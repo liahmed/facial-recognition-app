@@ -7,5 +7,6 @@ __pycache__/
 !.env.example
 
 screenshots/
+evaluation_results/
 known_faces/*
 !known_faces/.gitkeep
