@@ -96,3 +96,44 @@ unique images can take around 20 minutes. The output folder is ignored by Git.
 These results measure LFW pair verification and may not predict performance
 on live webcam images. The LFW-selected threshold is reported for evaluation;
 it does not automatically change the live app's threshold.
+
+## Results
+
+Evaluated the pretrained **Facenet512** model on LFW's official development
+verification pairs on **2026-11-26**. The 2,200 development training pairs
+(1,100 same-person and 1,100 different-person) were used to select the cosine
+similarity threshold (**0.3603**) by balanced accuracy. The separate 1,000-pair
+test split (500 same-person and 500 different-person) was used for the reported
+metrics below. The model was not fine-tuned.
+
+| Test metric | Result |
+| --- | ---: |
+| Accuracy | 94.9% |
+| Balanced accuracy | 94.9% |
+| ROC AUC | 0.989 |
+| Precision (same person) | 95.2% |
+| Recall (same person) | 94.6% |
+| F1 (same person) | 94.9% |
+| False acceptance rate (different people accepted as same) | 4.8% (24/500) |
+| False rejection rate (same person rejected) | 5.4% (27/500) |
+
+These are **LFW still-image pair-verification** results, not live webcam
+identification accuracy. The chosen LFW threshold is for this benchmark and
+does not replace the live app's configured threshold. Metrics are in
+[`results/metrics.json`](results/metrics.json).
+
+### Confusion matrix
+
+Rows are actual pair labels; columns are predicted pair labels.
+
+![LFW test confusion matrix](results/confusion_matrix.png)
+
+### ROC curve
+
+![LFW test ROC curve](results/roc_curve.png)
+
+### Similarity score distributions
+
+The dashed line is the threshold selected using the training split.
+
+![LFW test similarity distributions](results/score_distribution.png)

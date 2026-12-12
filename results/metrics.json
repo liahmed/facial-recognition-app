@@ -1,0 +1,18 @@
+{
+  "pairs": 1000,
+  "threshold": 0.3603188693523407,
+  "accuracy": 0.949,
+  "balanced_accuracy": 0.949,
+  "precision_same": 0.9517102615694165,
+  "recall_same": 0.946,
+  "f1_same": 0.9488465396188567,
+  "false_accept_rate": 0.048,
+  "false_reject_rate": 0.054,
+  "true_accepts": 473,
+  "false_accepts": 24,
+  "true_rejects": 476,
+  "false_rejects": 27,
+  "roc_auc": 0.988972,
+  "train_pairs": 2200,
+  "train_balanced_accuracy_at_threshold": 0.9577272727272728
+}
